@@ -5,20 +5,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf7f1;
-    color: #141210;
+    background-color: #fbf9f4;
+    color: #141816;
   }
 
   body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #faf7f1;
+    background-color: #fbf9f4;
   }
 
   ::selection {
-    background-color: #c6a463;
-    color: #141210;
+    background-color: #b89352;
+    color: #0f241d;
   }
 }
 
@@ -38,11 +38,11 @@
 .gold-shimmer {
   background: linear-gradient(
     90deg,
-    #967638 0%,
-    #e2cb98 35%,
-    #c6a463 60%,
-    #e2cb98 80%,
-    #967638 100%
+    #7f612b 0%,
+    #e1c78e 35%,
+    #b89352 60%,
+    #e1c78e 80%,
+    #7f612b 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -51,27 +51,27 @@
 }
 
 .editorial-grain {
-  background-image: radial-gradient(rgba(198, 164, 99, 0.08) 1px, transparent 0);
+  background-image: radial-gradient(rgba(184, 147, 82, 0.14) 1px, transparent 0);
   background-size: 28px 28px;
 }
 
-/* Custom sleek scrollbar */
+/* Emerald & Antique Brass Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #141210;
+  background: #0f241d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c6a463;
+  background: #b89352;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e2cb98;
+  background: #e1c78e;
 }
 
 .map-luxury iframe {
-  filter: grayscale(85%) contrast(1.04) sepia(12%);
+  filter: grayscale(65%) contrast(1.05) sepia(12%) hue-rotate(85deg) saturate(0.75);
   transition: filter 0.7s ease;
 }
 .map-luxury:hover iframe {

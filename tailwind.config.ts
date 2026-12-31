@@ -9,25 +9,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FAF7F1",
-        cream: "#F2ECE0",
-        beige: "#E2D5BE",
-        champagne: "#C6A463",
-        "champagne-light": "#E2CB98",
-        "champagne-dark": "#967638",
-        charcoal: "#141210",
-        obsidian: "#0D0C0A",
-        "charcoal-soft": "#24201C",
-        "warm-gray": "#685E52",
+        // Heritage Emerald, Porcelain Alabaster & Burnished Antique Brass
+        ivory: "#FBF9F4",
+        cream: "#F1ECE1",
+        beige: "#DCD2C0",
+        champagne: "#B89352",
+        "champagne-light": "#E1C78E",
+        "champagne-dark": "#7F612B",
+        charcoal: "#141816",
+        obsidian: "#0F241D",
+        "charcoal-soft": "#163228",
+        "warm-gray": "#59605B",
       },
       fontFamily: {
         serif: ["var(--font-cormorant)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        luxury: "0 30px 80px -24px rgba(13, 12, 10, 0.28)",
-        "luxury-dark": "0 35px 90px -25px rgba(0, 0, 0, 0.65)",
-        gold: "0 14px 40px -12px rgba(198, 164, 99, 0.42)",
+        luxury: "0 30px 80px -24px rgba(15, 36, 29, 0.22)",
+        "luxury-dark": "0 35px 90px -25px rgba(7, 18, 14, 0.65)",
+        gold: "0 14px 40px -12px rgba(184, 147, 82, 0.45)",
       },
       keyframes: {
         marquee: {

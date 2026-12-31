@@ -21,6 +21,10 @@ import GallerySection from "@/components/GallerySection";
 import ReviewsSection from "@/components/ReviewsSection";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import {
+  FloatingConciergeDock,
+  SignaturePillars,
+} from "@/components/ConciergeFeatures";
+import {
   DEFAULT_GALLERY,
   DEFAULT_REVIEWS,
   DEFAULT_ROOMS,
@@ -60,6 +64,8 @@ export default function HomePage() {
       <Navbar settings={settings} />
 
       <HeroSection settings={settings} />
+
+      <SignaturePillars settings={settings} />
 
       <AboutSection settings={settings} />
 
@@ -194,6 +200,8 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      <FloatingConciergeDock settings={settings} />
 
       <MobileBottomNav settings={settings} />
     </main>
