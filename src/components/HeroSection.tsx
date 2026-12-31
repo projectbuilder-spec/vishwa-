@@ -1,20 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Phone,
-  Star,
-} from "lucide-react";
-import { HERO_SLIDES } from "@/lib/data";
+import { motion } from "framer-motion";
+import { ArrowRight, Clock, MapPin, Phone, Star } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
 interface HeroSectionProps {
@@ -22,298 +9,157 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ settings }: HeroSectionProps) {
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const containerRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setDirection(1);
-      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6200);
-    return () => clearInterval(timer);
-  }, []);
-
-  const current = HERO_SLIDES[index];
-  const nextIndex = (index + 1) % HERO_SLIDES.length;
-  const nextSlide = HERO_SLIDES[nextIndex];
-
-  const goTo = (i: number) => {
-    setDirection(i > index ? 1 : -1);
-    setIndex(i);
-  };
-
-  const next = () => {
-    setDirection(1);
-    setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
-
-  const prev = () => {
-    setDirection(-1);
-    setIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
-
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-obsidian"
+      className="relative overflow-hidden border-b border-beige bg-ivory pt-36 pb-20 lg:pt-44 lg:pb-28"
     >
-      {/* Parallax + Directional Curtain Slide Background */}
-      <motion.div style={{ y: mediaY }} className="absolute inset-0">
-        <AnimatePresence initial={false} custom={direction} mode="sync">
-          <motion.div
-            key={current.src}
-            custom={direction}
-            initial={{
-              clipPath:
-                direction > 0
-                  ? "inset(0% 0% 0% 100%)"
-                  : "inset(0% 100% 0% 0%)",
-              scale: 1.12,
-            }}
-            animate={{
-              clipPath: "inset(0% 0% 0% 0%)",
-              scale: 1.0,
-            }}
-            exit={{
-              opacity: 0.35,
-              scale: 1.04,
-            }}
-            transition={{
-              clipPath: { duration: 1.15, ease: [0.76, 0, 0.24, 1] },
-              scale: { duration: 6.2, ease: "easeOut" },
-              opacity: { duration: 0.9 },
-            }}
-            className="absolute inset-0"
-          >
-            <img
-              src={current.src}
-              alt={current.caption}
-              className="h-full w-full object-cover object-center"
-            />
-          </motion.div>
-        </AnimatePresence>
-      </motion.div>
+      {/* Subtle Architectural Texture & Ambient Glow */}
+      <div className="editorial-grain pointer-events-none absolute inset-0 opacity-60" />
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-champagne/10 blur-[130px]" />
+      <span className="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 select-none font-serif text-[13rem] font-light italic leading-none tracking-tight text-champagne/[0.06] sm:text-[18rem] lg:text-[23rem]">
+        SVI
+      </span>
 
-      {/* Atmospheric Multi-Layer Vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/35 to-obsidian/92" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(198,164,99,0.12),transparent_55%)]" />
-
-      {/* Main Content */}
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-32 pt-36 sm:pt-40 lg:px-10 lg:pt-44"
-      >
-        <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            {/* Rating Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.85 }}
-              className="mb-8 inline-flex items-center gap-3 rounded-full border border-champagne/40 bg-obsidian/50 px-5 py-2 backdrop-blur-md"
-            >
-              <span className="inline-flex items-center gap-1.5 text-champagne-light">
-                <Star className="h-3.5 w-3.5 fill-champagne text-champagne" />
-                <span className="text-xs font-semibold tracking-[0.12em]">
-                  {settings.rating.toFixed(1)}
-                </span>
-              </span>
-              <span className="h-3 w-[1px] bg-ivory/25" />
-              <span className="text-[10px] uppercase tracking-[0.26em] text-ivory/90">
-                {settings.reviewCount} Verified Google Reviews
-              </span>
-            </motion.div>
-
-            {/* Masked Line-by-Line Display Headline */}
-            <h1 className="font-serif text-[clamp(3.2rem,7.2vw,6.4rem)] font-light leading-[0.98] tracking-[-0.015em] text-ivory">
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{
-                    duration: 0.95,
-                    delay: 0.95,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="block"
-                >
-                  Your Comfort.
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{
-                    duration: 0.95,
-                    delay: 1.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="block italic text-champagne-light"
-                >
-                  Our Hospitality.
-                </motion.span>
-              </span>
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 1.2 }}
-              className="mt-7 max-w-xl text-[15px] font-light leading-[1.8] text-ivory/80 sm:text-base"
-            >
-              Experience exceptional comfort and warm hospitality in the heart
-              of Shivamogga — crafted for calm evenings, spacious stays, and
-              genuine local warmth.
-            </motion.p>
-
-            {/* Refined Showcase CTAs (No Booking Button) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 1.32 }}
-              className="mt-10 flex flex-wrap items-center gap-4"
-            >
-              <a
-                href="#rooms"
-                className="group inline-flex items-center gap-3 rounded-full bg-champagne px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-obsidian shadow-gold transition-all duration-300 hover:bg-champagne-light"
-              >
-                Explore Suites
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-              <a
-                href="#gallery"
-                className="rounded-full border border-ivory/40 bg-obsidian/30 px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-champagne-light hover:text-champagne-light"
-              >
-                View Gallery
-              </a>
-              <a
-                href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 border-b border-champagne/50 pb-1 text-[11px] uppercase tracking-[0.22em] text-champagne-light transition-colors hover:border-ivory hover:text-ivory"
-              >
-                <Phone className="h-3.5 w-3.5" />
-                {settings.phone}
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Floating Next-Slide Preview Card (Desktop) */}
-          <motion.button
-            type="button"
-            onClick={next}
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 1.3 }}
-            className="group hidden w-72 shrink-0 overflow-hidden rounded-2xl border border-ivory/15 bg-obsidian/60 p-2.5 text-left backdrop-blur-xl transition-all hover:border-champagne/60 lg:block"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-              <img
-                src={nextSlide.src}
-                alt={nextSlide.label}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 to-transparent" />
-              <span className="absolute left-3 top-3 rounded-full bg-obsidian/65 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] text-champagne-light">
-                Up Next
-              </span>
-            </div>
-            <div className="flex items-center justify-between px-1.5 pb-1 pt-3">
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.22em] text-champagne">
-                  0{nextIndex + 1} / 0{HERO_SLIDES.length}
-                </p>
-                <p className="mt-0.5 font-serif text-lg text-ivory">
-                  {nextSlide.label}
-                </p>
-              </div>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-all group-hover:border-champagne group-hover:bg-champagne group-hover:text-obsidian">
-                <ChevronRight className="h-4 w-4" />
-              </span>
-            </div>
-          </motion.button>
-        </div>
-      </motion.div>
-
-      {/* Bottom Hairline Slide Indicator & Animated Scroll Cue */}
-      <div className="absolute bottom-7 left-0 right-0 z-10 mx-auto flex max-w-[1400px] items-end justify-between px-5 lg:px-10">
-        <div className="hidden items-center gap-4 md:flex">
-          {HERO_SLIDES.map((slide, i) => (
-            <button
-              key={slide.src}
-              onClick={() => goTo(i)}
-              className="group flex flex-col items-start gap-2"
-            >
-              <div className="h-[1px] w-14 overflow-hidden bg-ivory/25">
-                <motion.div
-                  key={`${i}-${index === i}`}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: i === index ? 1 : 0 }}
-                  transition={{
-                    duration: i === index ? 6.0 : 0.25,
-                    ease: "linear",
-                  }}
-                  style={{ transformOrigin: "left" }}
-                  className="h-full w-full bg-champagne-light"
-                />
-              </div>
-              <span
-                className={`text-[9px] uppercase tracking-[0.22em] transition-colors ${
-                  i === index
-                    ? "text-champagne-light"
-                    : "text-ivory/45 group-hover:text-ivory/80"
-                }`}
-              >
-                0{i + 1} {slide.label}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {/* Center Pulsing Scroll Indicator */}
-        <a
-          href="#about"
-          aria-label="Scroll to story"
-          className="hidden flex-col items-center gap-2 text-[9px] uppercase tracking-[0.3em] text-ivory/55 transition-colors hover:text-champagne-light xl:flex"
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 text-center lg:px-10">
+        {/* Eyebrow Rating Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-champagne/50 bg-white/80 px-5 py-2 shadow-sm backdrop-blur-sm"
         >
-          <span>Scroll</span>
-          <span className="h-10 w-[1px] overflow-hidden bg-ivory/15">
-            <span className="block h-full w-full animate-scroll-pulse bg-champagne" />
+          <span className="inline-flex items-center gap-1.5 text-obsidian">
+            <Star className="h-3.5 w-3.5 fill-champagne text-champagne" />
+            <span className="text-xs font-semibold tracking-[0.12em]">
+              {settings.rating.toFixed(1)} / 5
+            </span>
           </span>
-        </a>
+          <span className="h-3 w-[1px] bg-beige" />
+          <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-warm-gray">
+            {settings.reviewCount} Verified Google Reviews
+          </span>
+          <span className="hidden h-3 w-[1px] bg-beige sm:inline-block" />
+          <span className="hidden text-[10px] font-medium uppercase tracking-[0.24em] text-champagne-dark sm:inline-block">
+            {settings.tagline}
+          </span>
+        </motion.div>
 
-        <div className="flex w-full items-center justify-between md:w-auto md:gap-2.5">
-          <p className="text-[10px] uppercase tracking-[0.26em] text-champagne-light md:hidden">
-            0{index + 1} / 0{HERO_SLIDES.length} — {current.label}
+        {/* Monumental Pure-Typography Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-9 max-w-4xl font-serif text-[clamp(3.1rem,7.2vw,6.2rem)] font-light leading-[1.02] tracking-[-0.02em] text-obsidian"
+        >
+          Your Comfort.
+          <span className="block italic text-champagne-dark">
+            Our Hospitality.
+          </span>
+        </motion.h1>
+
+        {/* Decorative Champagne Rule */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-8 h-[1px] w-24 origin-center bg-champagne"
+        />
+
+        {/* Editorial Lodge Explanation */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-8 max-w-3xl space-y-4 text-center"
+        >
+          <p className="text-base font-normal leading-[1.85] text-charcoal sm:text-lg">
+            Welcome to <span className="font-serif text-2xl font-medium text-obsidian">{settings.businessName}</span>,
+            a calm, well-maintained lodge situated on Main Road directly behind
+            the K.S.R.T.C Bus Stand in Milagatta, Shivamogga.
           </p>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={prev}
-              aria-label="Previous slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/45 text-ivory backdrop-blur-md transition-all hover:border-champagne hover:bg-champagne hover:text-obsidian"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              onClick={next}
-              aria-label="Next slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-obsidian/45 text-ivory backdrop-blur-md transition-all hover:border-champagne hover:bg-champagne hover:text-obsidian"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+          <p className="text-sm font-light leading-[1.9] text-warm-gray sm:text-[15px]">
+            Created for families, business travellers, and visitors seeking
+            genuine peace of mind, our lodge combines spotless rooms, warm cove
+            lighting, modern attached bathrooms, complimentary in-room care
+            essentials, and polite local hospitality — making every arrival in
+            Shivamogga feel effortless and welcoming.
+          </p>
+        </motion.div>
+
+        {/* Refined CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <a
+            href="#rooms"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-obsidian px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-light shadow-gold transition-all duration-300 hover:bg-champagne hover:text-obsidian"
+          >
+            Explore Suites
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+          <a
+            href="#rates"
+            className="rounded-full border border-charcoal/25 bg-white px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-obsidian transition-all duration-300 hover:border-champagne hover:text-champagne-dark"
+          >
+            Compare Rates
+          </a>
+          <a
+            href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+            className="inline-flex items-center gap-2 border-b border-champagne-dark/60 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-obsidian transition-colors hover:border-obsidian hover:text-champagne-dark"
+          >
+            <Phone className="h-3.5 w-3.5 text-champagne-dark" />
+            {settings.phone}
+          </a>
+        </motion.div>
+
+        {/* Hairline Key Property Facts Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-16 grid max-w-5xl grid-cols-2 divide-y divide-beige rounded-3xl border border-beige bg-white/80 shadow-sm backdrop-blur-sm md:grid-cols-4 md:divide-x md:divide-y-0"
+        >
+          <div className="px-6 py-6 text-center">
+            <p className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-warm-gray">
+              <Clock className="h-3 w-3 text-champagne-dark" />
+              Check-In
+            </p>
+            <p className="mt-2 font-serif text-2xl font-medium text-obsidian">
+              {settings.checkIn}
+            </p>
           </div>
-        </div>
+          <div className="px-6 py-6 text-center">
+            <p className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-warm-gray">
+              <Clock className="h-3 w-3 text-champagne-dark" />
+              Check-Out
+            </p>
+            <p className="mt-2 font-serif text-2xl font-medium text-obsidian">
+              {settings.checkOut}
+            </p>
+          </div>
+          <div className="px-6 py-6 text-center">
+            <p className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-warm-gray">
+              <Star className="h-3 w-3 fill-champagne text-champagne" />
+              Guest Rating
+            </p>
+            <p className="mt-2 font-serif text-2xl font-medium text-obsidian">
+              {settings.rating.toFixed(1)} / 5
+            </p>
+          </div>
+          <div className="px-6 py-6 text-center">
+            <p className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-warm-gray">
+              <MapPin className="h-3 w-3 text-champagne-dark" />
+              Landmark
+            </p>
+            <p className="mt-2 font-serif text-2xl font-medium text-obsidian">
+              Behind K.S.R.T.C
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
