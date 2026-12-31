@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Clock, MapPin, Star } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
@@ -11,9 +11,14 @@ export default function AboutSection({ settings }: { settings: SiteSettings }) {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.4,
+  });
 
-  const leftImgY = useTransform(scrollYProgress, [0, 1], [32, -32]);
-  const rightImgY = useTransform(scrollYProgress, [0, 1], [-24, 36]);
+  const leftImgY = useTransform(smoothProgress, [0, 1], [24, -24]);
+  const rightImgY = useTransform(smoothProgress, [0, 1], [-18, 28]);
 
   return (
     <section

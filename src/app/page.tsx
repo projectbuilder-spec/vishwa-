@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { MotionConfig } from "framer-motion";
 import {
   MapPin,
   MessageCircle,
@@ -58,7 +59,11 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-ivory pb-20 md:pb-0">
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <main className="min-h-screen bg-ivory pb-20 md:pb-0">
       <LuxuryChrome />
 
       <Navbar settings={settings} />
@@ -204,6 +209,7 @@ export default function HomePage() {
       <FloatingConciergeDock settings={settings} />
 
       <MobileBottomNav settings={settings} />
-    </main>
+      </main>
+    </MotionConfig>
   );
 }

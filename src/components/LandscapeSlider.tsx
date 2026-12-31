@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const LANDSCAPE_ITEMS = [
@@ -62,17 +62,8 @@ const MARQUEE_ROW_TWO = [
 ];
 
 export default function LandscapeSlider() {
-  const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Subtle horizontal scroll-linked drift for true cinematic parallax motion
-  const trackShiftX = useTransform(scrollYProgress, [0, 1], [36, -36]);
 
   const scrollToSlide = (idx: number) => {
     const clamped = (idx + LANDSCAPE_ITEMS.length) % LANDSCAPE_ITEMS.length;
@@ -110,7 +101,6 @@ export default function LandscapeSlider() {
   return (
     <section
       id="showcase"
-      ref={sectionRef}
       className="relative overflow-hidden bg-[#0F241D] py-24 text-ivory lg:py-32"
     >
       {/* Drifting Ambient Champagne Glow */}
@@ -163,12 +153,12 @@ export default function LandscapeSlider() {
         </div>
       </div>
 
-      {/* Horizontal Landscape Parallax Track */}
-      <motion.div style={{ x: trackShiftX }} className="mt-14">
+      {/* Horizontal Landscape Smooth Snap Track */}
+      <div className="mt-14">
         <div
           ref={scrollerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 lg:gap-8 lg:px-14"
+          className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-6 lg:gap-8 lg:px-14"
         >
           {LANDSCAPE_ITEMS.map((item, idx) => {
             const isActive = idx === activeSlide;
@@ -214,7 +204,7 @@ export default function LandscapeSlider() {
             );
           })}
         </div>
-      </motion.div>
+      </div>
 
       {/* Progress Dots */}
       <div className="mx-auto mt-2 flex max-w-[1400px] items-center justify-center gap-2.5 px-5">
