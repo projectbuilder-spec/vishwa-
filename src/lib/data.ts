@@ -25,22 +25,32 @@ export const HERO_SLIDES = [
   {
     src: "/images/hero-night.jpg",
     label: "Evening Facade",
+    eyebrow: "Milagatta • Shivamogga",
     caption: "Illuminated Architecture in the Heart of Shivamogga",
   },
   {
     src: "/images/room-family.jpg",
     label: "Family Suite",
-    caption: "Spacious Interiors with Warm Ambient Lighting",
+    eyebrow: "Warm Ambient Interiors",
+    caption: "Spacious Triple Living with Cove Lighting",
   },
   {
     src: "/images/room-twin.jpg",
-    label: "Twin Comfort",
-    caption: "Crisp Linens & Thoughtful Design",
+    label: "Twin Serenity",
+    eyebrow: "Tailored Comfort",
+    caption: "Crisp Linens & Champagne Quilted Accents",
   },
   {
     src: "/images/reception.jpg",
     label: "Welcome Lobby",
+    eyebrow: "Attentive Arrival",
     caption: "Warm Hospitality From the Moment You Arrive",
+  },
+  {
+    src: "/images/exterior-day-1.jpg",
+    label: "Daylight Crest",
+    eyebrow: "Classic Elevation",
+    caption: "Crowned With Our Signature Sun Emblem",
   },
 ];
 
@@ -57,7 +67,7 @@ export const DEFAULT_ROOMS: Room[] = [
     available: true,
     totalUnits: 6,
     description:
-      "A calm, well-maintained room designed for solo travellers and couples seeking restful comfort right behind the K.S.R.T.C Bus Stand.",
+      "A calm, well-maintained retreat designed for solo travellers and couples seeking restful comfort right behind the K.S.R.T.C Bus Stand.",
     amenities: [
       "Fresh Crisp Linen",
       "Attached Modern Bathroom",
@@ -179,7 +189,7 @@ export const DEFAULT_GALLERY: GalleryPhoto[] = [
     title: "Grand Entrance Staircase",
     category: "Reception",
     imageUrl: "/images/entrance-stairs.jpg",
-    caption: "Cozy coffered ceiling entrance welcoming every guest.",
+    caption: "Warm coffered ceiling entrance welcoming every guest.",
   },
   {
     id: "gal-8",
@@ -259,18 +269,22 @@ export const DEFAULT_BOOKINGS: BookingEnquiry[] = [];
 
 export const ESSENTIAL_AMENITIES = [
   {
+    number: "01",
     title: "Branded Dental Kit",
     description: "Sealed, hygienic tooth care kit prepared fresh for every stay.",
   },
   {
+    number: "02",
     title: "Green Apple Shampoo",
     description: "Refreshing signature bath shampoo bottles in every washroom.",
   },
   {
+    number: "03",
     title: "Signature Round Soaps",
     description: "Custom-wrapped Sri Vishwa International bath soaps.",
   },
   {
+    number: "04",
     title: "Crisp Fresh Linens",
     description: "Professionally prepared white bedding and folded bath towels.",
   },
@@ -278,25 +292,11 @@ export const ESSENTIAL_AMENITIES = [
 
 export function buildWhatsAppUrl(params: {
   whatsapp?: string;
-  checkIn?: string;
-  checkOut?: string;
-  adults?: number;
-  children?: number;
-  rooms?: number;
-  roomCategory?: string;
-  guestName?: string;
+  message?: string;
 }) {
   const number = (params.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, "");
-  const lines = [
-    "Hello Sri Vishwa International, I would like to enquire about room availability.",
-    params.guestName ? `Guest Name: ${params.guestName}` : null,
-    params.roomCategory ? `Room Category: ${params.roomCategory}` : null,
-    params.checkIn ? `Check-in: ${params.checkIn}` : null,
-    params.checkOut ? `Check-out: ${params.checkOut}` : null,
-    params.adults !== undefined ? `Adults: ${params.adults}` : null,
-    params.children !== undefined ? `Children: ${params.children}` : null,
-    params.rooms !== undefined ? `Rooms: ${params.rooms}` : null,
-  ].filter(Boolean);
-
-  return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const text =
+    params.message ||
+    "Hello Sri Vishwa International, I would like to know more about the rooms and property details.";
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }

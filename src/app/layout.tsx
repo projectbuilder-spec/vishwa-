@@ -4,7 +4,8 @@ import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -17,6 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3000"),
   title: "Sri Vishwa International | Luxury Comfort & Hospitality in Shivamogga",
   description:
     "Experience exceptional comfort and warm hospitality at Sri Vishwa International, Milagatta, Shivamogga. Rated 4.8/5 across 69 Google reviews. Behind K.S.R.T.C Bus Stand.",

@@ -11,7 +11,7 @@ export interface PartnerRate {
   rooms: { name: string; price: number; perks: string }[];
 }
 
-export const DEFAULT_PARTNER_RATES: PartnerRate[] = [
+const DEFAULT_PARTNER_RATES: PartnerRate[] = [
   {
     id: "agoda",
     provider: "Agoda",

@@ -8,24 +8,24 @@ import type { SiteSettings } from "@/lib/types";
 
 interface NavbarProps {
   settings: SiteSettings;
-  onBookClick: () => void;
 }
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Rooms", href: "#rooms" },
-  { label: "Showcase", href: "#showcase" },
+  { label: "Story", href: "#about" },
+  { label: "Suites", href: "#rooms" },
+  { label: "Panorama", href: "#showcase" },
+  { label: "Rates", href: "#rates" },
   { label: "Gallery", href: "#gallery" },
   { label: "Reviews", href: "#reviews" },
   { label: "Location", href: "#location" },
 ];
 
-export default function Navbar({ settings, onBookClick }: NavbarProps) {
+export default function Navbar({ settings }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 56);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -33,50 +33,50 @@ export default function Navbar({ settings, onBookClick }: NavbarProps) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${
           scrolled
-            ? "bg-ivory/95 backdrop-blur-md border-b border-beige/70 py-3 shadow-sm"
-            : "bg-gradient-to-b from-charcoal/70 via-charcoal/30 to-transparent py-5"
+            ? "bg-ivory/95 backdrop-blur-xl border-b border-charcoal/10 py-3.5"
+            : "bg-gradient-to-b from-obsidian/80 via-obsidian/35 to-transparent py-6"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8">
-          <a href="#home" className="group flex items-center gap-3">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 lg:px-10">
+          <a href="#home" className="group flex items-center gap-3.5">
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 ${
                 scrolled
-                  ? "border-champagne bg-charcoal text-champagne"
-                  : "border-champagne-light/70 bg-charcoal/40 text-champagne-light backdrop-blur-sm"
+                  ? "border-champagne/80 bg-obsidian text-champagne-light"
+                  : "border-champagne-light/60 bg-obsidian/45 text-champagne-light backdrop-blur-sm"
               }`}
             >
-              <span className="font-serif text-lg font-semibold tracking-wider">
+              <span className="font-serif text-base font-medium tracking-[0.14em]">
                 SV
               </span>
             </div>
-            <div className="leading-tight">
+            <div className="leading-none">
               <p
-                className={`font-serif text-lg font-semibold tracking-wide transition-colors md:text-xl ${
-                  scrolled ? "text-charcoal" : "text-ivory"
+                className={`font-serif text-lg font-medium tracking-[0.04em] transition-colors duration-500 md:text-[21px] ${
+                  scrolled ? "text-obsidian" : "text-ivory"
                 }`}
               >
                 {settings.businessName}
               </p>
               <p
-                className={`text-[10px] uppercase tracking-[0.22em] transition-colors ${
+                className={`mt-1 text-[9px] uppercase tracking-[0.34em] transition-colors duration-500 ${
                   scrolled ? "text-warm-gray" : "text-champagne-light/90"
                 }`}
               >
-                Shivamogga
+                Shivamogga • Karnataka
               </p>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-7 xl:gap-9 lg:flex">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-xs uppercase tracking-[0.18em] transition-colors hover:text-champagne ${
-                  scrolled ? "text-charcoal-soft" : "text-ivory/90"
+                className={`relative text-[10px] font-medium uppercase tracking-[0.24em] transition-colors duration-300 hover:text-champagne after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full ${
+                  scrolled ? "text-charcoal/80" : "text-ivory/85"
                 }`}
               >
                 {link.label}
@@ -87,31 +87,26 @@ export default function Navbar({ settings, onBookClick }: NavbarProps) {
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs tracking-wider transition-all ${
+              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] transition-all duration-300 ${
                 scrolled
-                  ? "border-beige text-charcoal hover:border-champagne hover:text-champagne-dark"
-                  : "border-ivory/30 text-ivory hover:border-champagne-light hover:text-champagne-light"
+                  ? "border-charcoal bg-obsidian text-champagne-light hover:bg-champagne hover:border-champagne hover:text-obsidian"
+                  : "border-champagne-light/55 bg-obsidian/35 text-ivory backdrop-blur-sm hover:bg-champagne hover:border-champagne hover:text-obsidian"
               }`}
             >
-              <Phone className="h-3.5 w-3.5" />
-              <span>Call</span>
+              <Phone className="h-3 w-3" />
+              <span>Call Desk</span>
             </a>
-            <button
-              onClick={onBookClick}
-              className="rounded-full bg-champagne px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-charcoal transition-all hover:bg-champagne-light shadow-gold"
-            >
-              Book Stay
-            </button>
             <Link
               href="/admin"
               title="Owner Portal"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+              aria-label="Owner Portal"
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
                 scrolled
-                  ? "border-beige text-warm-gray hover:border-champagne hover:text-charcoal"
-                  : "border-ivory/25 text-ivory/80 hover:border-champagne-light hover:text-champagne-light"
+                  ? "border-beige text-warm-gray hover:border-champagne hover:text-obsidian"
+                  : "border-ivory/25 text-ivory/75 hover:border-champagne-light hover:text-champagne-light"
               }`}
             >
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -120,11 +115,11 @@ export default function Navbar({ settings, onBookClick }: NavbarProps) {
             aria-label="Open menu"
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden ${
               scrolled
-                ? "border-beige text-charcoal"
-                : "border-ivory/40 text-ivory bg-charcoal/30 backdrop-blur-sm"
+                ? "border-beige text-obsidian"
+                : "border-ivory/35 text-ivory bg-obsidian/35 backdrop-blur-sm"
             }`}
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-4 w-4" />
           </button>
         </div>
       </header>
@@ -132,13 +127,14 @@ export default function Navbar({ settings, onBookClick }: NavbarProps) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-charcoal/95 backdrop-blur-lg lg:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[70] flex flex-col bg-obsidian text-ivory lg:hidden"
           >
-            <div className="flex items-center justify-between px-6 py-5">
-              <span className="font-serif text-xl text-ivory">
+            <div className="flex items-center justify-between border-b border-ivory/10 px-6 py-5">
+              <span className="font-serif text-xl tracking-wide text-champagne-light">
                 {settings.businessName}
               </span>
               <button
@@ -146,42 +142,46 @@ export default function Navbar({ settings, onBookClick }: NavbarProps) {
                 aria-label="Close menu"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="flex flex-col gap-6 px-8 pt-10">
+
+            <div className="flex flex-1 flex-col justify-center gap-5 px-8">
               {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: 0.12 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setMenuOpen(false)}
-                  className="font-serif text-3xl text-ivory transition-colors hover:text-champagne"
+                  className="group flex items-baseline gap-4 font-serif text-4xl font-light text-ivory transition-colors hover:text-champagne-light"
                 >
-                  {link.label}
+                  <span className="font-sans text-[10px] tracking-[0.25em] text-champagne/70">
+                    0{i + 1}
+                  </span>
+                  <span className="italic group-hover:not-italic">{link.label}</span>
                 </motion.a>
               ))}
-              <div className="mt-6 flex flex-col gap-3 border-t border-ivory/15 pt-6">
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onBookClick();
-                  }}
-                  className="rounded-full bg-champagne py-3.5 text-center text-xs font-medium uppercase tracking-[0.2em] text-charcoal"
-                >
-                  Book Your Stay
-                </button>
-                <Link
-                  href="/admin"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full border border-ivory/25 py-3 text-xs uppercase tracking-[0.2em] text-ivory/80"
-                >
-                  <ShieldCheck className="h-4 w-4 text-champagne" />
-                  Owner Dashboard
-                </Link>
-              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-ivory/10 px-8 py-7">
+              <a
+                href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-champagne py-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-obsidian"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                Call {settings.phone}
+              </a>
+              <Link
+                href="/admin"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-full border border-ivory/20 py-3 text-[10px] uppercase tracking-[0.24em] text-ivory/75"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-champagne" />
+                Owner Dashboard
+              </Link>
             </div>
           </motion.div>
         )}
