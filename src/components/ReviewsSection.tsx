@@ -39,7 +39,7 @@ export default function ReviewsSection({
       id="reviews"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-obsidian py-28 text-ivory lg:py-36"
+      className="relative overflow-hidden bg-[#0F241D] py-24 text-ivory lg:py-32"
     >
       {/* Oversized Rating Watermark */}
       <span className="pointer-events-none absolute -right-10 bottom-0 select-none font-serif text-[16rem] font-light italic leading-none text-champagne/[0.045] lg:text-[26rem]">

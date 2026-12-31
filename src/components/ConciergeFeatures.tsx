@@ -62,7 +62,7 @@ export function SignaturePillars({ settings }: { settings: SiteSettings }) {
   }, []);
 
   return (
-    <section className="relative bg-obsidian py-16 text-ivory lg:py-20">
+    <section className="relative bg-[#0F241D] py-16 text-ivory lg:py-20">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         {/* Live Shivamogga Clock Bar */}
         <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-ivory/15 pb-7 sm:flex-row sm:items-center">

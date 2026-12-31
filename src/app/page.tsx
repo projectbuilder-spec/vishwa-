@@ -146,7 +146,7 @@ export default function HomePage() {
       </section>
 
       {/* Monumental Luxury Footer */}
-      <footer className="relative overflow-hidden bg-obsidian pt-20 pb-12 text-ivory/80">
+      <footer className="relative overflow-hidden bg-[#0F241D] pt-20 pb-12 text-ivory/80">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-10 border-b border-ivory/10 pb-14 lg:flex-row lg:items-end">
             <div>

@@ -8,12 +8,12 @@ export default function EssentialsSection() {
   return (
     <section className="overflow-hidden bg-cream py-28 lg:py-36">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-14 px-5 lg:grid-cols-12 lg:px-10">
-        {/* Curtain-Wipe Branded Dental Kit Feature Image */}
+        {/* Branded Dental Kit Feature Image (Always Visible) */}
         <motion.div
-          initial={{ clipPath: "inset(0 100% 0 0)" }}
-          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 1.0, ease: [0.76, 0, 0.24, 1] }}
+          initial={{ opacity: 0.92, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <div className="overflow-hidden rounded-3xl border border-beige bg-white p-3.5 shadow-luxury">
@@ -56,9 +56,9 @@ export default function EssentialsSection() {
             {ESSENTIAL_AMENITIES.map((item, i) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, x: 24 }}
+                initial={{ opacity: 0.85, x: 16 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 0.55,
                   delay: i * 0.08,

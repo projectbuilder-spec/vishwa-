@@ -111,7 +111,7 @@ export default function LandscapeSlider() {
     <section
       id="showcase"
       ref={sectionRef}
-      className="relative overflow-hidden bg-obsidian py-28 text-ivory lg:py-36"
+      className="relative overflow-hidden bg-[#0F241D] py-24 text-ivory lg:py-32"
     >
       {/* Drifting Ambient Champagne Glow */}
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-champagne/10 blur-[140px]" />
