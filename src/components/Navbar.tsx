@@ -33,38 +33,24 @@ export default function Navbar({ settings }: NavbarProps) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
           scrolled
-            ? "bg-ivory/95 backdrop-blur-xl border-b border-charcoal/10 py-3.5"
-            : "bg-gradient-to-b from-obsidian/80 via-obsidian/35 to-transparent py-6"
+            ? "border-charcoal/15 bg-ivory/98 py-3 shadow-sm backdrop-blur-xl"
+            : "border-charcoal/10 bg-ivory/95 py-4 backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 lg:px-10">
           <a href="#home" className="group flex items-center gap-3.5">
-            <div
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 ${
-                scrolled
-                  ? "border-champagne/80 bg-obsidian text-champagne-light"
-                  : "border-champagne-light/60 bg-obsidian/45 text-champagne-light backdrop-blur-sm"
-              }`}
-            >
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-champagne bg-obsidian text-champagne-light transition-all duration-500">
               <span className="font-serif text-base font-medium tracking-[0.14em]">
                 SV
               </span>
             </div>
             <div className="leading-none">
-              <p
-                className={`font-serif text-lg font-medium tracking-[0.04em] transition-colors duration-500 md:text-[21px] ${
-                  scrolled ? "text-obsidian" : "text-ivory"
-                }`}
-              >
+              <p className="font-serif text-lg font-semibold tracking-[0.04em] text-obsidian md:text-[21px]">
                 {settings.businessName}
               </p>
-              <p
-                className={`mt-1 text-[9px] uppercase tracking-[0.34em] transition-colors duration-500 ${
-                  scrolled ? "text-warm-gray" : "text-champagne-light/90"
-                }`}
-              >
+              <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.3em] text-champagne-dark">
                 Shivamogga • Karnataka
               </p>
             </div>
@@ -75,9 +61,7 @@ export default function Navbar({ settings }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative text-[10px] font-medium uppercase tracking-[0.24em] transition-colors duration-300 hover:text-champagne after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full ${
-                  scrolled ? "text-charcoal/80" : "text-ivory/85"
-                }`}
+                className="relative text-[10px] font-semibold uppercase tracking-[0.22em] text-obsidian transition-colors duration-300 hover:text-champagne-dark after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-champagne-dark after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -87,11 +71,7 @@ export default function Navbar({ settings }: NavbarProps) {
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] transition-all duration-300 ${
-                scrolled
-                  ? "border-charcoal bg-obsidian text-champagne-light hover:bg-champagne hover:border-champagne hover:text-obsidian"
-                  : "border-champagne-light/55 bg-obsidian/35 text-ivory backdrop-blur-sm hover:bg-champagne hover:border-champagne hover:text-obsidian"
-              }`}
+              className="inline-flex items-center gap-2 rounded-full border border-obsidian bg-obsidian px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-light transition-all duration-300 hover:border-champagne hover:bg-champagne hover:text-obsidian"
             >
               <Phone className="h-3 w-3" />
               <span>Call Desk</span>
@@ -100,11 +80,7 @@ export default function Navbar({ settings }: NavbarProps) {
               href="/admin"
               title="Owner Portal"
               aria-label="Owner Portal"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
-                scrolled
-                  ? "border-beige text-warm-gray hover:border-champagne hover:text-obsidian"
-                  : "border-ivory/25 text-ivory/75 hover:border-champagne-light hover:text-champagne-light"
-              }`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-charcoal/20 text-obsidian transition-all duration-300 hover:border-champagne hover:text-champagne-dark"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
             </Link>
@@ -113,11 +89,7 @@ export default function Navbar({ settings }: NavbarProps) {
           <button
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden ${
-              scrolled
-                ? "border-beige text-obsidian"
-                : "border-ivory/35 text-ivory bg-obsidian/35 backdrop-blur-sm"
-            }`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/20 text-obsidian lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>

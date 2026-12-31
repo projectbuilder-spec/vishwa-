@@ -113,7 +113,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
       {/* Main Content */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-32 pt-36 lg:px-10"
+        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-32 pt-36 sm:pt-40 lg:px-10 lg:pt-44"
       >
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
